@@ -11,7 +11,8 @@
 	<groupId>com.spring_integration</groupId>
 	<artifactId>integrationDemo</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>integrationDemo</name>
+    <packaging>pom</packaging>
+    <name>integrationDemo</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
@@ -20,7 +21,10 @@
 	<developers>
 		<developer/>
 	</developers>
-	<scm>
+    <modules>
+        <module>SpringIntegrationDemo-Part1</module>
+    </modules>
+    <scm>
 		<connection/>
 		<developerConnection/>
 		<tag/>

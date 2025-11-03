@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:int="http://www.springframework.org/schema/integration"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/integration
+           https://www.springframework.org/schema/integration/spring-integration.xsd">
+
+    <!-- Gateway -->
+    <int:gateway id="customGateway"
+                 service-interface="com.spring_integration.gateway.CustomGateway"
+                 default-request-channel="inputChannel">
+        <int:method name="print"/>
+    </int:gateway>
+
+
+    <!-- Channels -->
+    <int:channel id="inputChannel"/>
+    <int:channel id="outputChannel"/>
+
+    <!-- Service Activator -->
+    <int:service-activator input-channel="inputChannel"
+                           ref="printService"
+                           method="print"
+                           output-channel="outputChannel"/>
+
+    <!-- Beans -->
+    <bean id="printService" class="com.spring_integration.service.PrintService"/>
+    <bean id="reverseService" class="com.spring_integration.service.ReverseService"/>
+
+</beans>
